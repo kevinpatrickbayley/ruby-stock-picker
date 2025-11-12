@@ -1,22 +1,27 @@
-def stockPicker(prices)
-  bestTradeValue = -10000
-  bestTradeDay = [0,0]
-  prices.reverse_each.with_index do |reverseDay, reverseDayIndex|
-    # map back to original index
-    sellIndex = prices.length - 1 - reverseDayIndex
-    prices.each_with_index do |forwardDay, forwardDayIndex|
-      # buy must be before sell
-      next unless forwardDayIndex < sellIndex
-      profit = reverseDay - forwardDay
-      if profit > bestTradeValue
-        bestTradeValue = profit
-        bestTradeDay = [forwardDayIndex, sellIndex]
-      end
+def stock_picker(prices)
+  min_price = prices.first
+  min_day   = 0
+  best_profit = 0
+  best_days   = [0, 0]
+
+  prices.each_with_index do |price, day|
+    profit = price - min_price
+
+    if profit > best_profit
+      best_profit = profit
+      best_days   = [min_day, day]
+    end
+
+    if price < min_price
+      min_price = price
+      min_day   = day
     end
   end
-bestTradeDay
+
+  best_days
 end
 
-test = stockPicker([17,3,6,9,15,8,6,1,10])
+
+test = stock_picker([17,3,6,9,15,8,6,1,10])
 
 puts test
